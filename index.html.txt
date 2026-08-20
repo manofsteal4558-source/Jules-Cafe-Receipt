@@ -37,6 +37,15 @@
 <div class="container">
 
   <!-- Interactive Tip Screen -->
+<!-- Step 1: Input Bill Amount Screen -->
+<div class="card" id="bill-screen">
+  <h2>Enter Bill Amount</h2>
+  <div class="input-group">
+    <input type="number" id="bill-amount-input" class="bill-input" placeholder="₹0.00" step="0.01" min="0">
+  </div>
+  <button class="action-btn-main" onclick="saveBillAmount()">Next</button>
+</div>
+
   <div class="tip-card" id="tip-screen">
     <h2>Leave a tip?</h2>
     <div class="btn-grid">
@@ -55,7 +64,7 @@
       <span class="checkmark">✓</span>
     </div>
 
-    <div class="amount" id="final-amount">$10.00</div>
+    <div class="amount" id="final-amount">₹10.00</div>
     <div class="paid-to">Paid to Chef Julesy</div>
     <div class="sub-text">Jules Cafe • Order #1042</div>
     
@@ -84,7 +93,7 @@
   }
 
   function promptCustomTip() {
-    const custom = prompt("Enter tip amount ($):", "2.00");
+    const custom = prompt("Enter tip amount (₹):", "2.00");
     if (custom !== null) {
       const tipAmount = parseFloat(custom) || 0;
       const total = baseBill + tipAmount;
@@ -93,7 +102,7 @@
   }
 
   function renderReceipt(totalAmount) {
-    document.getElementById('final-amount').innerText = '$' + totalAmount.toFixed(2);
+    document.getElementById('final-amount').innerText = '₹' + totalAmount.toFixed(2);
     document.getElementById('tip-screen').style.display = 'none';
     document.getElementById('receipt-screen').style.display = 'block';
   }
