@@ -3,60 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jules Cafe Payment Confirmation</title>
+  <title>Jules Cafe Payment</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     body { background-color: #f5f5f5; margin: 0; padding: 20px 10px; display: flex; justify-content: center; }
     .container { width: 100%; max-width: 400px; }
 
-    /* Tip Section */
-    .tip-card { background: white; padding: 30px 20px; border-radius: 8px; text-align: center; margin-bottom: 25px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .tip-card h2 { margin-top: 0; font-weight: 400; color: #333; font-size: 22px; margin-bottom: 20px; }
-    .btn-grid { display: flex; gap: 12px; margin-bottom: 12px; }
-    .tip-btn { flex: 1; background: #007bff; color: white; border: none; padding: 18px 0; font-size: 22px; font-weight: 500; border-radius: 2px; cursor: pointer; }
-    .custom-btn { width: 100%; background: #007bff; color: white; border: none; padding: 14px 0; font-size: 16px; font-weight: 500; border-radius: 2px; cursor: pointer; }
+    /* Card Containers */
+    .card { background: white; padding: 35px 20px; border-radius: 12px; text-align: center; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .card h2 { margin-top: 0; font-weight: 500; color: #222; font-size: 24px; margin-bottom: 25px; }
+    
+    /* Prominent Bill Input Section */
+    .input-wrapper { display: flex; align-items: center; justify-content: center; background: #f8f9fa; border: 2px solid #007bff; border-radius: 8px; padding: 10px 15px; margin-bottom: 25px; }
+    .currency-symbol { font-size: 36px; font-weight: bold; color: #007bff; margin-right: 5px; }
+    .bill-input { width: 100%; border: none; background: transparent; font-size: 38px; font-weight: bold; color: #111; text-align: left; outline: none; }
+
+    /* Button Styling */
+    .btn-grid { display: flex; gap: 12px; margin-bottom: 15px; }
+    .tip-btn { flex: 1; background: #007bff; color: white; border: none; padding: 18px 0; font-size: 22px; font-weight: 600; border-radius: 6px; cursor: pointer; }
+    .action-btn-main { width: 100%; background: #007bff; color: white; border: none; padding: 16px 0; font-size: 18px; font-weight: 600; border-radius: 6px; cursor: pointer; }
 
     /* Receipt Section */
     .receipt-card { display: none; background: white; border-radius: 12px; border: 1px solid #e0e0e0; padding: 40px 20px 20px 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
     .checkmark-circle { width: 70px; height: 70px; background: #007bff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; }
     .checkmark { color: white; font-size: 38px; font-weight: bold; }
-    .amount { font-size: 32px; font-weight: 600; color: #111; margin: 10px 0 5px 0; }
+    .amount { font-size: 36px; font-weight: bold; color: #111; margin: 10px 0 5px 0; }
     .paid-to { font-size: 18px; font-weight: 500; color: #333; margin: 0 0 4px 0; }
     .sub-text { font-size: 12px; color: #666; margin: 2px 0; }
     .divider { margin-top: 25px; font-size: 13px; color: #777; }
     
-    .action-btns { display: flex; gap: 10px; justify-content: center; margin-top: 120px; }
+    .action-btns { display: flex; gap: 10px; justify-content: center; margin-top: 80px; }
     .action-btn { border: 1px solid #007bff; background: white; color: #007bff; padding: 10px 18px; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer; }
     .action-btn.primary { background: #007bff; color: white; }
     
-    .disclaimer { font-size: 10px; color: #888; margin-top: 40px; padding: 0 10px; line-height: 1.4; }
+    .disclaimer { font-size: 10px; color: #888; margin-top: 30px; padding: 0 10px; line-height: 1.4; }
   </style>
 </head>
 <body>
 
 <div class="container">
 
-  <!-- Interactive Tip Screen -->
-<!-- Step 1: Input Bill Amount Screen -->
-<div class="card" id="bill-screen">
-  <h2>Enter Bill Amount</h2>
-  <div class="input-group">
-    <input type="number" id="bill-amount-input" class="bill-input" placeholder="₹0.00" step="0.01" min="0">
+  <!-- Step 1: Input Bill Amount Screen -->
+  <div class="card" id="bill-screen">
+    <h2>Enter Bill Amount</h2>
+    <div class="input-wrapper">
+      <span class="currency-symbol">₹</span>
+      <input type="number" id="bill-amount-input" class="bill-input" placeholder="0.00" step="0.01" min="0">
+    </div>
+    <button class="action-btn-main" onclick="saveBillAmount()">Next</button>
   </div>
-  <button class="action-btn-main" onclick="saveBillAmount()">Next</button>
-</div>
 
-  <div class="tip-card" id="tip-screen">
+  <!-- Step 2: Tip Screen (Hidden by default) -->
+  <div class="card" id="tip-screen" style="display: none;">
     <h2>Leave a tip?</h2>
     <div class="btn-grid">
       <button class="tip-btn" onclick="applyTip(15)">15%</button>
       <button class="tip-btn" onclick="applyTip(20)">20%</button>
       <button class="tip-btn" onclick="applyTip(25)">25%</button>
     </div>
-    <button class="custom-btn" onclick="promptCustomTip()">Custom</button>
+    <button class="action-btn-main" onclick="promptCustomTip()">Custom Tip</button>
   </div>
 
-  <!-- Generated Receipt Screen -->
+  <!-- Step 3: Receipt Screen (Hidden by default) -->
   <div class="receipt-card" id="receipt-screen">
     <h3 style="font-weight: 400; font-size: 22px; margin-top: 0; margin-bottom: 30px;">Payment Successful</h3>
     
@@ -64,7 +72,7 @@
       <span class="checkmark">✓</span>
     </div>
 
-    <div class="amount" id="final-amount">₹10.00</div>
+    <div class="amount" id="final-amount">₹0.00</div>
     <div class="paid-to">Paid to Chef Julesy</div>
     <div class="sub-text">Jules Cafe • Order #1042</div>
     
@@ -84,7 +92,22 @@
 </div>
 
 <script>
-  const baseBill = 10.00; // Set base meal price here
+  let baseBill = 0.00;
+
+  function saveBillAmount() {
+    const inputVal = document.getElementById('bill-amount-input').value;
+    const parsedVal = parseFloat(inputVal);
+
+    if (isNaN(parsedVal) || parsedVal <= 0) {
+      alert("Please enter a valid bill amount.");
+      return;
+    }
+
+    baseBill = parsedVal;
+    // Hide Step 1, Show Step 2
+    document.getElementById('bill-screen').style.display = 'none';
+    document.getElementById('tip-screen').style.display = 'block';
+  }
 
   function applyTip(percent) {
     const tipAmount = baseBill * (percent / 100);
@@ -93,7 +116,7 @@
   }
 
   function promptCustomTip() {
-    const custom = prompt("Enter tip amount (₹):", "2.00");
+    const custom = prompt("Enter tip amount in Rupees (₹):", "0.00");
     if (custom !== null) {
       const tipAmount = parseFloat(custom) || 0;
       const total = baseBill + tipAmount;
